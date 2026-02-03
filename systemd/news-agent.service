@@ -1,0 +1,26 @@
+[Unit]
+Description=News Agent - HTTP service for publishing news
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/root/news-agent
+Environment="PATH=/root/news-agent/.venv/bin"
+EnvironmentFile=/root/news-agent/.env
+ExecStart=/root/news-agent/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8099
+Restart=always
+RestartSec=5
+
+# Логирование
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=news-agent
+
+# Безопасность
+NoNewPrivileges=false
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
